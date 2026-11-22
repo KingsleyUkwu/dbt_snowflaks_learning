@@ -1,4 +1,3 @@
-
 {{ config(
     materialized='table',
     database='DEA_BATCH_SCD2',
@@ -15,3 +14,7 @@ SELECT
     SUPPLIER_NAME,
     UPDATED_AT
 FROM DEA_BATCH_SCD2.RAW.PRODUCT_RAW
+QUALIFY ROW_NUMBER() OVER (
+    PARTITION BY PRODUCT_ID
+    ORDER BY UPDATED_AT DESC
+) = 1
