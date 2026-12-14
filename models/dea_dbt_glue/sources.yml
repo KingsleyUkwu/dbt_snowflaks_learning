@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: country_raw
+    database: DEA_DBT_GLUE
+    schema: RAW
+    tables:
+      - name: country_details
+        description: "Raw country details loaded from Amazon S3"
