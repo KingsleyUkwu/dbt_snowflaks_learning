@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_country_details
+    description: "Structured country data extracted from raw JSON"
+
+    columns:
+      - name: country_code
+        description: "Unique three-letter country code"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: country_name
+        description: "Common name of the country"
+        data_tests:
+          - not_null
+
+  - name: mart_region_summary
+    description: "Aggregated population and geographical statistics by region"
+
+    columns:
+      - name: region
+        description: "Geographical region"
+        data_tests:
+          - unique
+          - not_null
